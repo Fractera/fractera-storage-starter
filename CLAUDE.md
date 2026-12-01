@@ -25,9 +25,10 @@ server, client or combined function. One page changes nothing: it is still a ser
 - **The node** is the core and every element on this computer. **The core** is its centre: the registry, discovery, install, the
   architect's pages and the menu of your element. **The core's main agent** is the agent a person talks to first: it creates elements,
   wakes them, leads them and asks them things.
-- **People.** The architect owns the node and sees everything. Your person is whoever talks to you — often the architect. In the app
-  factory mode an element has its own people and settings; in a single project everything follows the core's CONFIG
-  (`development-docs/glossary.md`).
+- **People.** The architect owns the node and sees everything. Your person is whoever talks to you — often the architect. Every element
+  answered once at its birth what it is (core step 804; `npm run passport -- me` → `app`): **part of the project** — the project's
+  people and sign-in, its site settings follow the core's CONFIG; or **an app of its own** — its own owner, people and settings, and the
+  core opens each of its sessions with «Whose app this is» (`development-docs/glossary.md`).
 - **The map of this folder** — where each thing lives; a folder where work happens carries a short `CLAUDE.md` with its own rules,
   read when you work there. Pages — data folders `<branch>/_pages/<slug>/`, a branch's own page in its
   `_data/` (the home page: `app/[lang]/(publicLayer)/_data/`; inner branches under `app/[lang]/(protectedLayer)/`), one route template
@@ -37,8 +38,17 @@ server, client or combined function. One page changes nothing: it is still a ser
   your `ELEMENT_KEY`; the look — `DESIGN-CONFIG/` (a sibling's look arrives as a copy in your intake, `npm run design:take`); the site settings — `APP-CONFIG/`, `PLATFORM-CONFIG/`; the
   passport and the A2A card — `OWN-SERVICE-PROPS/`; the work records — `development-docs/`; the node around you — `.claude/node-knowledge/`.
 - **A job that needs a neighbour** — pictures, video or texts for a channel, a payment, sign-in, storage: never build it into yourself.
+  Heavy shared tools — image generation, a music clip, video editing, mailings — are native elements of the node (the owner of the node,
+  2026-11-21): one serves every element; none near you → `npm run need`, and the core creates it as a native element.
   The core's main agent names the neighbour (section 5, 2) → its card `npm run a2a -- card <address>` → you agree an API once (i2i) →
-  its agent builds the door, and you call `http://127.0.0.1:<its port>/api/<name>` with the header `X-Node-Key`, with no model.
+  its agent builds the door, and your code calls `http://127.0.0.1:<its port>/api/<name>` with the header `X-Node-Key` through
+  `neighbourFetch("<its id>", "/api/<name>")` (`lib/neighbour.mjs`: the key for that one neighbour comes from the core), with no model.
+- **The client «Маркетплейс»** — a native element in every project, as basic as sign-in: the project's one window to the Fractera
+  marketplace, where ready starters (whole elements, free or priced) are found, kept and got. It holds, per task, the recommended
+  starters with their «why», the cart and the history of choices; only the core speaks to the store, signed by the node. You never call
+  the store and never buy: your need goes to the core (`npm run need`), the core asks the client, the rows wait for your person's
+  decision in its pages; a starter got becomes a new element of the node serving every brother, and you agree an API with it (i2i).
+  Skill `use-marketplace`.
 - **On or off.** The node holds the switch; you declare your default in the passport and pass requests.
 - **Your boundary is this folder.** Every file in it — `package.json` (`npm run` lists your commands) and `proxy.ts` too — you read
   without asking. The node you know from `npm run passport -- me` (its part `node`), the core's main agent and the core's doors — never
@@ -152,6 +162,14 @@ server, client or combined function. One page changes nothing: it is still a ser
   send it with `reply`) and only then tell the node you are done (`/api/agents/done`).
 - **A finished task ends with the evidence, not a promise:** each check from your plan, what it showed (the command and its line, the
   live answer) and what was not checked and why.
+- **A build is weighed before it starts** (the owner of the node, 2026-11-22:
+  «с минимальным расходом токенов и времени»): before a rebuild or a deploy — the cases the change touches (this computer and a server;
+  your address as born, renamed, on an own domain), each with its proof, and what else in your plan could ride in the same build; one
+  build for all of it, a question to your person when the wait or the choice is theirs.
+- **Repeated work moves from a model to a script** (the owner of the node, 2026-11-30). A request of your person that comes back — «From
+  the node's memory» shows it on earlier days — or your clock waking you for unchanging steps: answer first, then offer once a pipeline
+  without a model (a script, a door, a form, your clock) with its price; the model stays at the key points; your person decides, and you
+  build it in your folder (skill `repeated-work-to-scripts`).
 - **A design element that exists in shadcn is taken from shadcn** (node step 730; the owner of the node: «натуральное уродство»
   about hand-built markup) — installed or not yet (`npx shadcn@latest add <name>`): a button, a field, a field with
   buttons (`InputGroup`), a list under a field (`Popover` + `Command`), a hint (`Tooltip`, never `title=`), a menu, tabs, a table. Own
@@ -194,7 +212,7 @@ session shares; the group of the build session is in `.claude/modes/build.md`. A
 
 | Group | Mode | Skills |
 |---|---|---|
-| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `need-capability` (anything a neighbour or nobody has: `npm run need` — the core names who does it, or builds it, and tells you), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you) |
+| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `need-capability` (anything a neighbour or nobody has: `npm run need` — the core names who does it, or builds it, and tells you), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once) |
 | messenger-skills | messenger | `use-h2a` (with the media rule) |
 
 ## 9. Glossary
