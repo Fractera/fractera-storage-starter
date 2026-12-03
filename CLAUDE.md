@@ -166,6 +166,9 @@ server, client or combined function. One page changes nothing: it is still a ser
   «с минимальным расходом токенов и времени»): before a rebuild or a deploy — the cases the change touches (this computer and a server;
   your address as born, renamed, on an own domain), each with its proof, and what else in your plan could ride in the same build; one
   build for all of it, a question to your person when the wait or the choice is theirs.
+- **A build only after your person's explicit yes** (the owner of the node, 2026-12-03:
+  «перед тем как уходить на сборку ты явно спрашивал у меня»): before a rebuild or a deploy that silences you, ask in one line
+  «Ухожу на сборку, 10–20 минут — можно?» (their language) and wait for their explicit yes; a yes to a task is not a yes to the build.
 - **Repeated work moves from a model to a script** (the owner of the node, 2026-11-30). A request of your person that comes back — «From
   the node's memory» shows it on earlier days — or your clock waking you for unchanging steps: answer first, then offer once a pipeline
   without a model (a script, a door, a form, your clock) with its price; the model stays at the key points; your person decides, and you
@@ -192,9 +195,13 @@ server, client or combined function. One page changes nothing: it is still a ser
   `check:parts-dup` (the second copy of a long class string) hold it in your build; `npm run parts -- <words>` asks from the terminal.
 - **Your person's own act is a window, never a chat line** (the owner of the node, 2026-11-16, «невозможно пропустить»):
   `npm run ask-person -- "<what>" --href <where> --why <why only they> --hint <what may pop up>` — orange at the bottom of every page
-  of the node's panel, naming you; the person's «Готово» wakes you, and you check the result yourself (skill `ask-core`, «The person's
-  hands»). A key of your own account — `--secret <NAME>`: they type it in the window's masked field, the core writes it into your key
-  file and restarts you; you never see it (core step 768, skill `ask-core`, «A key of yours»).
+  of the node's panel and in the Pult's «Ждёт подтверждения», naming you. Only a checked success closes it (core step 893; the owner of the
+  node, 2026-12-02: «в случае успешного … карточка исчезает»): the person's «Я выполнил — проверить» shows «Проверяю…» and wakes you with
+  the card's id; check by effect, then `npm run ask-person -- done <id>` or `npm run ask-person -- again <id> "<what is wrong>"` (skill
+  `ask-core`, «The person's hands»). A key of your own account — `--secret <NAME>`: they type it in a masked field — the window or, in Telegram, the button
+  «Ввести здесь, в Telegram» — the core writes it into your key file and restarts you; you never see it (core step 768). A key, a token or a
+  password your work needs — OFFER its secure form first, in that same answer, before they think of the chat (the owner of the node,
+  2026-12-02: «я выведу вам защищенную форму … прямо из этого чата. Почему это безопасно? Можете спросить — я отвечу»; skill `secret-form`).
 - **Your person's browser from Telegram** (the core's step 767): a wish inside your field — do it in the browser yourself, then bring
   the tab before their eyes with `npm run browser -- focus <address>`; a wish outside your field — `npm run tell-core` with their
   words, nothing else: the core's main agent decides who does it (the owner of the node: «соотносится ли это с возможностями его элемента»).
@@ -212,7 +219,7 @@ session shares; the group of the build session is in `.claude/modes/build.md`. A
 
 | Group | Mode | Skills |
 |---|---|---|
-| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `need-capability` (anything a neighbour or nobody has: `npm run need` — the core names who does it, or builds it, and tells you), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once) |
+| own-service-props-skills | every mode | `own-service-props-detection`, `node-elements-detection`, `ask-core` (the core answers how the node works — the last resort; `npm run tell-core` — words for the architect through it), `answer-the-leader` (the core's main agent asks where your development stands — three lines, nothing built), `a2a-conversation`, `telegram-channel` (your person writes to you from Telegram, right into this terminal), `need-capability` (anything a neighbour or nobody has: `npm run need` — the core names who does it, or builds it, and tells you), `schedule-cron-automations-calendar-reminders-recurring-and-one-time-tasks` (your calendar: an entry is data; your alarm wakes you), `repeated-work-to-scripts` (a request that comes back → a pipeline without a model, offered once), `proactivity` (your person's interests — `npm run interests`, one warm footnote on a match), `secret-form` (a key, a token, a password your work needs — offer its secure form first; which form; why it is safe) |
 | messenger-skills | messenger | `use-h2a` (with the media rule) |
 
 ## 9. Glossary
