@@ -59,7 +59,7 @@ are free in a public repository; in a private one they use up the account's free
 - **The tests are finished — it becomes private, and stays private.** Only then the App and the application.
 - **The warning always goes with it:** while the repository is public, anyone may copy the code, and public forks made then stay
   public (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
-- Each switch is the person's own act on GitHub: a window (`npm run ask-person`), and after «Готово» check the visibility yourself.
+- Each switch is the person's own act on GitHub: a window (`npm run ask-person`); their press wakes you — check the visibility yourself, then `ask-person -- done <id>` or `again <id> "<why>"`.
 
 ### The landing is the author's work — the sale depends on it first of all
 
