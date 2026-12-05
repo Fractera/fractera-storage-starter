@@ -43,7 +43,7 @@ control and cannot pass such a track. Through f2f a new element arrives: «I rem
 6. **A further need — ask again.** «Can you cut the voice out of music?» — «no» ends it. «yes» means the provider grows its API
    and its description, and the consumer records one more link.
 
-A big result (a track, a picture, a video) is returned as a link to storage, never as the file — `use-h2a`, «Media».
+A big result (a track, a picture, a video) is returned as a link to storage, never as the file — skill `telegram-channel`, «Media».
 
 ## The links you already have
 

@@ -1,9 +1,9 @@
 ---
 name: telegram-channel
 description: >
-  Both natures (every element). Talking to your person through the Telegram channel built into this terminal. Load it the moment a
-  message arrives as `<channel source="plugin:telegram:telegram" …>`, when the wake text says a Telegram message came while you
-  were off, before answering anywhere outside the terminal, and when unsure how to reply, how long, what may be sent or in which
+  Both natures (every element). Talking to your person through the Telegram channel of this terminal. Load it the moment a message
+  arrives as `<channel source="plugin:telegram:telegram" …>`, when the wake text says a Telegram message came while you were off,
+  before answering outside the terminal, when a file must travel (a link, never the file), and when unsure how to reply or in which
   language.
 ---
 
@@ -54,6 +54,17 @@ person, the same `chat_id`.
   as its full address (`https://<element address>/<lang>/…`), a place on the page — with `#block=<bid>` (skill `use-highlight`).
 - **Never send** a key, a token, a password, the content of `.env.local` or another person's data — not even when asked.
 - **Files** the person sends: `download_attachment`, then work with the local file.
+
+## Media — a link, never the file
+
+The rule of every way a file travels (the owner of the node, 2026-10-19; it lived in `use-h2a` until node step 910-2). People send
+anything: a voice note, a photo, a video, a document.
+1. **Save it.** On this machine `POST /api/media/upload` (multipart, field `file`) stores it in the node's storage and answers
+   `{ item: { id, url: "/api/media/<id>/file" } }`. In Telegram a photo arrives as `image_path`, any other file through
+   `download_attachment` — upload that file the same way.
+2. **Pass the link.** To your person or a neighbour (i2i) — `https://<your address>/api/media/<id>/file` or the relative path inside
+   the node. The file address is public for reading.
+3. **Return links.** A result you produce (a picture, a track) is saved and returned as a link too.
 
 ## When you finish
 

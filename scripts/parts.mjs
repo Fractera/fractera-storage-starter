@@ -13,7 +13,8 @@ if (args.includes("--audit")) {
 }
 const ki = args.indexOf("--kind")
 const kinds = ki >= 0 ? [args[ki + 1]] : undefined
-const query = args.filter((a, i) => a !== "--kind" && i !== ki + 1).join(" ").trim()
+// ✗ 912-2, 910-7: `i !== ki + 1` with no --kind (ki = -1) dropped the FIRST word — a one-word question came back as the usage line.
+const query = args.filter((a, i) => ki < 0 || (i !== ki && i !== ki + 1)).join(" ").trim()
 if (!query) {
   console.log("npm run parts -- <what you are about to build> [--kind tool|composite|primitive|section]")
   process.exit(1)

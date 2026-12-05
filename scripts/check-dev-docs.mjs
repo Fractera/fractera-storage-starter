@@ -55,11 +55,16 @@ const walk = (dir) => {
   }
 };
 walk(DOCS);
+// 910-2 (✗ found 2026-12-04: the owner's words wrapped over two lines — 909's law in CLAUDE.md — failed every line of the quote): a
+// «…» or “…” quote may span lines, so it is lifted from the whole text first, keeping the line breaks; then each line is read.
+const QUOTED_ML = /«[^»]*»|“[^”]*”/g;
 for (const file of files) {
   if (!fs.existsSync(file)) continue;
-  fs.readFileSync(file, "utf8").split(/\r?\n/).forEach((line, i) => {
+  const raw = fs.readFileSync(file, "utf8");
+  const orig = raw.split(/\r?\n/);
+  raw.replace(QUOTED_ML, (m) => m.replace(/[^\n]/g, " ")).split(/\r?\n/).forEach((line, i) => {
     if (CYRILLIC.test(line.replace(QUOTED, ""))) {
-      problems.push(`${path.relative(ROOT, file).replaceAll("\\", "/")}:${i + 1} — Cyrillic outside quotes: ${line.trim().slice(0, 80)}`);
+      problems.push(`${path.relative(ROOT, file).replaceAll("\\", "/")}:${i + 1} — Cyrillic outside quotes: ${orig[i].trim().slice(0, 80)}`);
     }
   });
 }

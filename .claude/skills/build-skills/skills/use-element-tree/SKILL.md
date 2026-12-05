@@ -34,7 +34,7 @@ description: >
 │   └── translation-debt.md
 ├── _tools/                   ← the element’s tools: tool-<name>/ with tool.json; TOOLS.json generated; README (skill use-tools)
 ├── .claude/
-│   ├── modes/ (build.md · work.md)  ← the laws of the build and working-process sessions, added by the node to the session
+│   ├── modes/ (build.md + the passes' build-*.md)  ← the laws of the element's one session (910-2), added by the node to it
 │   ├── skills/*
 │   └── hooks/*
 ├── lib/

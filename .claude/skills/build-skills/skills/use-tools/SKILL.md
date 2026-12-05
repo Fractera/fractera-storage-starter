@@ -26,7 +26,9 @@ description: >
 
 ## First look — the tool may already exist, here or in the node
 
-This element is born with an empty `_tools/` (node step 733-6): the tools live in the core and in the elements that bore them.
+This element is born with the tools its template took from the core — listed in `_tools/TOOLS.json`, each with its `source` — or
+with none (node step 733-6); the rest live in the core and in the elements that bore them. A taken tool is code: you serve it after
+your next build; the data it shows needs none.
 `parts_find` answers in this order — **yours** (this repository), then **the core's** tools any element may take, then **your
 neighbours'** on a single-project node — and every answer says where it lives. Found elsewhere: **take a copy, never build it again**
 — `npm run tool:take -- <tool id> [--from <element>]` (`--dry` first shows what would come): the core copies the tool and the parts of

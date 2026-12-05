@@ -1,10 +1,9 @@
 # Skills of this element's agent
 
-Claude Code reads the skills of the agent that works in this folder from here. Own skills live in three groups
-(node step 552): `build-skills/`, `messenger-skills/` and `own-service-props-skills/` (discovery, every mode); a native element has no
-working process, so it has no `workspace-skills/`.
-Each group is a plugin (`.claude-plugin/plugin.json`) with its skills in `skills/<name>/SKILL.md`; a session switches on the groups
-of its mode, and a skill is called by its name alone. Vendored skills stay here at the root, one folder per skill.
+Claude Code reads the skills of the agent that works in this folder from here. Own skills live in two groups, both seen by the
+element's one session (node steps 552, 910-2): `build-skills/` and `own-service-props-skills/` (discovery and the node's shared
+skills). Each group is a plugin (`.claude-plugin/plugin.json`) with its skills in `skills/<name>/SKILL.md`, and a skill is called by
+its name alone. Vendored skills stay here at the root, one folder per skill, each in its pass.
 
 Proof: ✅ — proven by a live run, the report is in `development-docs/proofs/`; «✅ 2026-10-07» — written, never checked live (in the
 skill itself: a `<!-- PROOF … -->` mark under its header). Vendored skills are marked only here: their files change only by update.
@@ -21,7 +20,6 @@ skill itself: a `<!-- PROOF … -->` mark under its header). Vendored skills are
 | `passport-description` | ours, `build-skills` | the passport texts in OWN-SERVICE-PROPS/ — name, descriptions, accepts, returns, Nostr tags — written for search by meaning | ✅ 2026-10-07 |
 | `own-service-props-detection` | ours, `own-service-props-skills` | who this element is in the node — from its passport (npm run passport): id, addresses, port, role, partners | ✅ 2026-10-06 |
 | `use-i2i` | ours, `build-skills` | i2i: the elements of the node and the core agree an API once, then work with no model; recording a link | ⬜ |
-| `use-h2a` | ours, `messenger-skills` | H2A: the person and their agent; the media rule — save, then pass the link | ⬜ |
 | `node-elements-detection` | ours, `own-service-props-skills` | a neighbour by need, named by the core's main agent (`npm run need`) — never a list of the node, never one you found yourself; working with it over i2i, never through its code | ⬜ changed 2026-11-03 |
 | `telegram-channel` | ours, `own-service-props-skills` | the person writes from Telegram into this terminal: how a message looks, answer with `reply`, text only, language, no secrets | ✅ 2026-10-07 |
 | `a2a-conversation` | ours, `own-service-props-skills` | the commands of the A2A wire (`npm run a2a`): find, call, continue in one `contextId`, carry the human's comment — i2i with neighbours, a2a with other nodes | ✅ 2026-10-06 |

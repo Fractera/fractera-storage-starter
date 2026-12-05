@@ -36,7 +36,7 @@ pay, open a checkout, install a starter or call the store.
 
 ## 4. The person wants to offer this element
 
-- **An own native element** (born from the native template): «Предложить в маркетплейсе» in Build → f2f — Web2 (Fractera) or Web4
+- **An own native element** (born from the native template): «Предложить в маркетплейсе» in its Build menu — Web2 (Fractera) or Web4
   (Lagrix, simulated) → the application form. The creator checks every application personally, then the research, then publication with
   the author mark.
 - **A custom element does not offer itself** (Roma, 2026-11-24, step 854).
