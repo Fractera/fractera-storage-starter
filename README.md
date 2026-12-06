@@ -114,3 +114,25 @@ Step 550: the same requests to the former data service and to this element retur
 (`/code/scripts/agent-tokens/door-parity.mjs`), including the files and thumbnails.
 
 License: MIT.
+
+## Callers — who calls, whose key pays, whose history (core step 920)
+
+Every element of the node may call this element's doors. Three things are the same in every native element; everything else — the
+request, the settings, the provider — is its own. Keep this section when you rewrite the README, and name your integrations in it.
+
+1. **Who calls** — from the key in `X-Node-Key`, never from the request: `nodeCaller()` (`lib/node-key.ts`) gives `{ kind: "node" }` or
+   `{ kind: "element", id }`. An «element id» in a body is never trusted.
+2. **Whose key pays** — the card (`OWN-SERVICE-PROPS/A2A-CARD.json`) says it: an integration of `process`
+   (`{ kind: "integration", what, service, env, docs, keys, payer, fallback }`) and, on every door that pays, `spends: ["<ENV NAME>"]`.
+   `payer: "caller"` — each caller pays with its own key, typed once by its person in the window «on behalf of» that element; without
+   one — `412 no_caller_key` with the window's command, or (`fallback: "owner-for-project"`) the owner's key for a caller of the same
+   project. `payer: "owner"` — the owner pays, for the project's own callers only. A caller of another owner never runs on the owner's
+   key: provider licences forbid passing it on (Exa's terms, https://exa.ai/terms, 1.1 and 4.2(e)).
+3. **The request** — this element's own input, as the card's `input` example shows.
+
+Always also: the cost of the call in every answer; history and memory belong to the caller and another caller never reads them; one
+line of the node's ledger per paid call (`lib/usage-ledger.cjs`) — for whom and whose key paid, never the key. Optional: the caller's own
+settings (not secret) through a door of yours. How to build it — the skill `serve-callers` and `lib/callers/callers.mjs` (`paidCall`); the core checks the card on
+`describe:publish` (`npm run check:passport`), and `npm run check:callers` (in the prebuild) checks the code: the key has one reader,
+the card and the code agree, a door's outside call is paid through `paidCall` or marked `@owner-call` / `@free-call` with its reason. The code that calls a provider holds the key it calls with: advise a separate key for
+every native element.
