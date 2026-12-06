@@ -71,6 +71,7 @@ export async function POST(req: NextRequest) {
   ].join("\n")
 
   try {
+    // @owner-call this element's own translation dialog for its signed-in people, paid by the node's OpenAI key (core step 920-3)
     const res = await fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },

@@ -46,13 +46,14 @@ No private data: the file is public. A key is never here, not even its variable 
 | `longDescription` | agent | ≤ 10 000 characters: what it does, how one works with it, what it does not do |
 | `accepts` | agent | an example of what one sends it for its job |
 | `returns` | agent | an example of what it returns — the result of its job |
-| `designSkill` | agent (the design pass) | the design skill this element is built with (`impeccable`, `design-taste-frontend`, …), `""` when none — always present; the core takes it into its registry (owner 2026-10-07) |
+| `designSkill` | agent (the design pass) | the design skill this element is built with (the one the architect picked in Build → Design; `frontend-design` by default), `""` when none — always present; the core takes it into its registry (owner 2026-10-07) |
 | `isFracteraArchitecture` | birth (template), then agent | `true` when the element is built on the Fractera architecture (born from a Fractera starter), `false` for a custom template or a plain React/Express app — an agent knows which contracts (page tree, sections, design, A2A doors) it can rely on (owner 2026-10-07) |
 | `framework` | birth (template), then agent | the framework inside: `next`, `react`, `express`, … — an agent decides whether to connect this element to its project (owner 2026-10-07) |
 | `elementType` | template | which template the element comes from: `native` — a root element of every node, added only from the Fractera repository (`fractera-native-item-starter`), never sold; `custom` — born by the node's button «Create WEB4 ITEM» from `fractera-custom-item-starter` |
 | `visibility` | person | `network` — seen outside the node; `node` — through the tunnel it answers as absent |
 | `calls` | template, then agent | elements this element cooperates with — node-private, returned only with the node key (see «Where `calls` comes from») |
 | `messengers` | template, then person | which ways of talking the element has, true or false: `h2a` (the person and this agent), `h2h` (people through their agents), `a2a` (agents); the core shows the H2A / H2H sections and the new A2A pages by these flags and takes them into its registry (owner 2026-10-13, step 472) |
+| `network` | the author | `{ a2a, why }` — is this element BUILT to serve outside agents through Lagrix (a2a): `true` only when its doors are made for them, `why` one line (≤200); `visibility` is where it is now, this is what it is made for. The store shows it on the starter and lists no starter without it (store standard v1.6); the passport guard warns while it is missing (core step 920-11, Roma 4202) |
 
 ## Where `calls` comes from
 

@@ -23,6 +23,7 @@ node's window guard refuses an answer that asks for a key with no form in the sa
 | Secret | Form |
 |---|---|
 | a key of YOUR own account (a search, a model, a platform) | `npm run ask-person -- "<what it is for>" --secret <NAME> --where <the https page where they take it>` — the panel's window and, in Telegram, the button «Ввести здесь, в Telegram»; the core writes it into your key file and restarts you; you hear «<NAME> saved, ends …a1b2» |
+| your own key for a NATIVE you call (it answered `412 no_caller_key` — a search, a model it pays per caller; core step 920) | the command in its answer's `window`: `npm run ask-person -- "<what it is for>" --secret <NAME> --for <that native's id> --where <its page of keys>` — the key goes into that native's vault, your own cell, and nothing restarts; never into your code, never in a chat |
 | the node's OpenAI key, Stripe keys, the sign-in's keys (Google, Resend), the node's own keys | not yours — `npm run tell-core -- "<what the person wants and why>"`: the core's main agent puts the core's own form |
 | your bot's token | your page «Telegram-бот» in the node's panel |
 | your repository's GitHub token | your page «GitHub» in the node's panel |
@@ -36,5 +37,6 @@ A refused name says why (the node's and the sign-in's keys, `NEXT_PUBLIC_*` bake
    code in the button names this one request — only its hash is kept, it dies when the request closes or after a day.
 3. A masked field; the value is never written to a log, a chat or the request — only the key's name; the receipt shows its last four
    characters.
-4. It goes only into MY own key file (outside git), and I restart to read it; I can never ask for the node's or the sign-in's keys.
+4. It goes only into MY own key file (outside git), and I restart to read it — or, for a native I call, only into my own cell of its
+   vault, which it reads at each call and no other element sees; I can never ask for the node's or the sign-in's keys.
 5. Sent in the chat anyway: I neither use nor repeat it — please delete the message and use the form.

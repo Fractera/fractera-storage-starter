@@ -93,7 +93,11 @@
     "ask-person": "node scripts/ask-person.mjs",
     "check:shadcn-parts": "node scripts/check-shadcn-parts.mjs",
     "test:shadcn-parts": "node scripts/check-shadcn-parts.test.mjs",
-    "browser": "node scripts/browser.mjs"
+    "browser": "node scripts/browser.mjs",
+    "test:callers": "node lib/callers/callers.test.mjs",
+    "check:callers": "node scripts/check-callers.mjs",
+    "test:check-callers": "node scripts/check-callers.test.mjs",
+    "test:ask-person-for": "node scripts/ask-person-for.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",
