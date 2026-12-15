@@ -121,6 +121,52 @@
               "callers": [
                 "*"
               ]
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/media/elements/:id",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "abcde",
+                "held": {
+                  "count": 3,
+                  "bytes": 17760
+                }
+              },
+              "errors": {
+                "400": "bad-element-id",
+                "401": "node-data-key-required",
+                "403": "not-for-an-element"
+              },
+              "callers": [
+                "core"
+              ]
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/media/elements/:id",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "abcde",
+                "removed": {
+                  "count": 3,
+                  "bytes": 17760
+                }
+              },
+              "errors": {
+                "400": "bad-element-id",
+                "401": "node-data-key-required",
+                "403": "not-for-an-element"
+              },
+              "callers": [
+                "core"
+              ]
             }
           ],
           "consumes": [
@@ -361,6 +407,27 @@
       ],
       "examples": [
         "Save this hero section for everyone"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "element-place",
+      "name": "The place of one element",
+      "description": "what this store keeps of one element (files of any visibility, icon sets) and removing all of it when the core deletes that element; the node's place and another element's are never touched. Not over A2A: an HTTP door — GET and DELETE /media/elements/:id with the node data key (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "storage",
+        "media",
+        "element-deletion",
+        "http-door"
+      ],
+      "examples": [
+        "How much does this store keep of element abcde?",
+        "Remove everything of the deleted element abcde"
       ],
       "inputModes": [
         "application/json"

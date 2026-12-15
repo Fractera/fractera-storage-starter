@@ -49,6 +49,8 @@ that element's own records and the node's public ones (see «Whose file»); a ke
 | `/media/icons`, `/media/icons/current` | GET | icon sets, the newest one |
 | `/media/icons/:id` | DELETE | an icon set and its files |
 | `/media/icons/:id/file/:name` | GET | one file of an icon set |
+| `/media/elements/:id` | GET | `{ ok, element, held: { count, bytes } }` — what this store keeps of one element (its files of any visibility and its icon sets); the node data key only (node step 978) |
+| `/media/elements/:id` | DELETE | `{ ok, element, removed: { count, bytes } }` — that element's files, rows and icon sets gone; nothing held → the same 200 with zeros. The id matches `^[a-z][a-z0-9]{4,23}$` (else 400); the node's place and another element's are never touched; an element key → 403, no key → 401. The core calls it when it deletes an element |
 
 Example — upload a picture from another element (through the database element, as every consumer does):
 
