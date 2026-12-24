@@ -37,13 +37,48 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-self-hosted-file-storage-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-self-hosted-file-storage-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-amazon-s3-and-cloudinary) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the self-hosted file storage starter does
+## What the self-hosted file storage starter solves
+
+Pictures vanish after a rebuild when each app keeps uploads in its own folder. A cloud bucket cures that and brings a key, access rules and two more services, for thumbnails and for video. This store gives a file one address for good and does the small jobs itself.
+
+A wedding photographer uploads five minutes of video and needs fifteen seconds of it on the page. The service cuts them out, the page plays them, and the private album of the couple stays private.
+
+## What is new
+
+- **A file has an owner.** To any other app it does not exist, neither in a list nor by its number.
+- **Private by refusal.** Without the owner's key and the word private in the request nothing is given out.
+- **The workshop is included.** Thumbnails, crops, icon sets and cutting a video come with the store.
+
+## Why every Fractera server has it
+
+Your memory puts photos and voice notes here, and those must be closed from the first second. Almost every app needs pictures as well. So the store is on the node before the first app.
+
+## What is inside
+
+- Files: a folder on your disk. Up to 200 MB each.
+- Records: SQLite. Owner, public or private, title, size.
+- Pictures: sharp. Thumbnails 200 by 200, crops, icon sets.
+- Video: ffmpeg on your computer. Length and trimming without re-encoding when possible.
+- Lock: HMAC-SHA256 key of the app. Each app sees its own and the public files of the node.
+- Doors: Next.js 16.2, HTTP. Addresses stay the same after a move.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /media/upload` | a file, a title, public or private | a record with the lasting address |
+| `GET /media/<id>/file` | the address | the file, checked for changes by its mark |
+| `GET /media/<id>/thumb` | the address | a small JPEG |
+| `POST /media/<id>/trim` | the first and the last second | the shorter video |
+| `POST /media/generate-icons` | a picture | favicon, app icons, a share picture, a manifest |
+
+## What you get
 
 - **A permanent address** for every file, up to 200 MB each.
 - **Public or private.** A private file never leaves through a page of any app; only its owner can ask for it.
@@ -51,7 +86,20 @@
 - **Video.** Keep the seconds you need and drop the rest.
 - **An owner for every file.** An app changes and deletes only what is its own.
 
-For example: a wedding photographer uploads five minutes of video and needs fifteen seconds of it on the page. The service cuts them out, the page plays them, and the private album of the couple stays private.
+## Compared with Amazon S3 and Cloudinary
+
+|  | This starter | Amazon S3 | Cloudinary |
+|---|---|---|---|
+| Where the files are | your disk | Amazon's data centres | Cloudinary's cloud |
+| Price | none | for each gigabyte, request and transfer | free up to 25 credits a month, then from $99 |
+| Thumbnails and crops | inside | a separate service | inside, very rich |
+| Video trimming | inside | a separate service | inside, very rich |
+| Copies of a file | one, yours | at least three zones, 99.999999999% durability | in the cloud |
+| Delivery near the visitor | no | with a separate service | yes |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+Files that may never be lost belong in Amazon S3, which keeps them in at least three zones. A photo site for the whole world belongs with Cloudinary.
 
 ## How it works
 
