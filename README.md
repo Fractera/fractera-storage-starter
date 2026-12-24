@@ -162,19 +162,19 @@ The first start brings the core, your Personal HQ and eleven native services. Ea
 
 | Part | What it does |
 |---|---|
-| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
-| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
-| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles |
-| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app |
-| **File storage** (you are here) | pictures, videos and documents |
-| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning |
-| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
-| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them |
-| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
-| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
-| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
-| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
-| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys |
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together. Page: [self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect) |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template. Page: [proactive AI agent in Telegram](https://fractera.ai/en) |
+| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles. Page: [Next.js auth starter](https://fractera.ai/en/starters/auth) |
+| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app. Page: [SQLite database starter](https://fractera.ai/en/starters/database) |
+| **File storage** (you are here) | pictures, videos and documents. Page: [self-hosted file storage starter](https://fractera.ai/en/starters/file-storage) |
+| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning. Page: [vector database starter](https://fractera.ai/en/starters/vector-database) |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key. Page: [local embeddings starter](https://fractera.ai/en/starters/embeddings) |
+| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them. Page: [LightRAG starter](https://fractera.ai/en/starters/knowledge-graph) |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about». Page: [long-term memory starter](https://fractera.ai/en/starters/memory) |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites. Page: [multi-site settings starter](https://fractera.ai/en/starters/settings) |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node. Page: [AI marketplace client starter](https://fractera.ai/en/starters/marketplace) |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet. Page: [Redis cache starter](https://fractera.ai/en/starters/cache) |
+| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys. Page: [Stripe starter](https://fractera.ai/en/starters/payments) |
 
 New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
 
