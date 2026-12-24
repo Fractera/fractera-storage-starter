@@ -59,6 +59,12 @@ A wedding photographer uploads five minutes of video and needs fifteen seconds o
 
 Your memory puts photos and voice notes here, and those must be closed from the first second. Almost every app needs pictures as well. So the store is on the node before the first app.
 
+## Claude Code lives inside: finish it for yourself
+
+Use it as it stands, or shape it. Watermarks, WebP copies, a rule for old drafts: you describe it, and the Claude Code agent of the store builds it.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Files: a folder on your disk. Up to 200 MB each.
