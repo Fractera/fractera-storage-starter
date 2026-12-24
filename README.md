@@ -1,7 +1,7 @@
-# Self-hosted file storage for AI apps
+# Self-hosted file storage starter: pictures, videos and papers for your apps
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/self-hosted-file-storage-for-ai-apps.jpg" alt="Fractera | Self-hosted file storage for AI apps" width="880"></a>
+  <a href="https://fractera.ai/en/starters/file-storage"><img src="public/images/readme/file-storage-starter.jpg" alt="Fractera | Self-hosted file storage starter: pictures, videos and papers for your apps" width="880"></a>
 </p>
 
 **Your files, on your disk, with an address that lasts.** This service keeps the pictures, videos and documents of every app of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node.
@@ -37,13 +37,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-self-hosted-file-storage-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the self-hosted file storage starter does
 
 - **A permanent address** for every file, up to 200 MB each.
 - **Public or private.** A private file never leaves through a page of any app; only its owner can ask for it.
@@ -51,11 +51,13 @@
 - **Video.** Keep the seconds you need and drop the rest.
 - **An owner for every file.** An app changes and deletes only what is its own.
 
+For example: a wedding photographer uploads five minutes of video and needs fifteen seconds of it on the page. The service cuts them out, the page plays them, and the private album of the couple stays private.
+
 ## How it works
 
 An app sends a file through the [database service](https://github.com/Fractera/fractera-data-starter), which passes it here and returns the address. If the storage moves, the address in your pages stays the same.
 
-More about it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
+The same starter told at length, with a call you can copy: [Self-hosted file storage starter](https://fractera.ai/en/starters/file-storage). The idea behind it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
 
 ## Where it ends
 
